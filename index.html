@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Carvex</title>
   <meta name="description" content="Tudo o que você precisa, em um só lugar.">
-  <meta name="theme-color" content="#070b16">
+  <meta name="theme-color" content="#ffffff">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <!-- Vercel Web Analytics -->
   <script>
@@ -17,69 +17,81 @@
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
-  <main>
-    <header class="head">
-      <img id="logo" class="logo" alt="">
-      <p id="tagline" class="tagline"></p>
-    </header>
+  <div class="page">
+    <div class="corner top">
+      <span id="tl" class="c-l"></span>
+      <span id="tc" class="c-c"></span>
+      <span id="tr" class="c-r"></span>
+    </div>
 
-    <ul id="links" class="links"></ul>
+    <main class="stage">
+      <div class="pole" aria-hidden="true"></div>
 
-    <footer class="foot">
-      <nav id="contact" class="contact"></nav>
-      <p id="copyright" class="copyright"></p>
-    </footer>
-  </main>
+      <div class="sign hero lime" id="hero">
+        <svg class="sticker" viewBox="0 0 120 120" aria-hidden="true">
+          <defs><path id="ring" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0"/></defs>
+          <circle cx="60" cy="60" r="58" fill="#e9eeff" stroke="#1a3cdc" stroke-width="2"/>
+          <circle cx="60" cy="60" r="31" fill="none" stroke="#1a3cdc" stroke-width="1.5"/>
+          <text font-size="10" font-weight="700" fill="#1a3cdc"><textPath href="#ring" textLength="268" lengthAdjust="spacing">CARVEX TECHNOLOGY · BRASIL · 2026 ·</textPath></text>
+          <image href="assets/icon-blue.png" x="42" y="46" width="36" height="28" preserveAspectRatio="xMidYMid meet"/>
+        </svg>
+        <small id="brandSmall"></small>
+        <h1 id="brand"></h1>
+        <p id="tagline"></p>
+      </div>
+
+      <ul id="signs" class="signs"></ul>
+    </main>
+
+    <div class="corner bottom">
+      <span id="bl" class="c-l"></span>
+      <span id="bc" class="c-c"></span>
+      <span id="br" class="c-r"></span>
+    </div>
+  </div>
 
   <script src="config.js"></script>
   <script>
     document.title = config.title;
+    const $ = (id) => document.getElementById(id);
+    $("brand").textContent = config.brand;
+    $("brandSmall").textContent = config.brandSmall;
+    $("tagline").textContent = config.tagline;
 
-    const logo = document.getElementById("logo");
-    logo.src = config.logo;
-    logo.alt = config.logoAlt;
-    document.getElementById("tagline").textContent = config.tagline;
+    const text = (el, t) => { if (t) el.textContent = t; };
+    text($("tl"), config.topLeft); text($("tc"), config.topCenter); text($("tr"), config.topRight);
 
-    const ICONS = {
-      site: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 4 5.700 4 9s-1.400 6.400-4 9c-2.600-2.600-4-5.700-4-9s1.400-6.400 4-9z"/>',
-      bot: '<rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 4v4M9 13.500h.01M15 13.500h.01M2 13v2M22 13v2"/>',
-      sheet: '<rect x="3.500" y="3.500" width="17" height="17" rx="2.500"/><path d="M3.500 9.500h17M3.500 15h17M9.500 3.500v17"/>',
-      layers: '<path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/>',
-      package: '<path d="M12 3l8 4.500v9L12 21l-8-4.500v-9L12 3z"/><path d="M4 7.500l8 4.500 8-4.500M12 12v9"/>',
+    const lines = (el, arr) => { (arr || []).forEach((t) => { const s = document.createElement("span"); s.textContent = t; el.appendChild(s); }); };
+    lines($("bl"), config.bottomLeft);
+
+    const lnk = (el, items) => {
+      items.filter(Boolean).forEach((it) => {
+        const a = document.createElement("a");
+        a.href = it.url; a.target = "_blank"; a.rel = "noopener noreferrer"; a.textContent = it.label;
+        el.appendChild(a);
+      });
     };
-    const svg = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[k] || ICONS.site}</svg>`;
+    lnk($("bc"), [config.bottomCenter]);
+    lnk($("br"), config.bottomRight);
 
-    const list = document.getElementById("links");
+    const ARROW = '<svg class="arrow" viewBox="0 0 64 56" aria-hidden="true"><path d="M2 18h30V4l30 24-30 24V38H2z"/></svg>';
+    const list = $("signs");
     links.forEach((l, i) => {
+      const tone = l.tone || (i % 2 === 0 ? "blue" : "lime");
+      const dir = i % 2 === 0 ? "r" : "l";
       const li = document.createElement("li");
+      li.className = "item " + dir;
       li.style.setProperty("--i", i);
       const a = document.createElement("a");
-      a.href = l.url;
-      a.target = "_blank";
-      a.rel = "noopener noreferrer";
-      a.style.setProperty("--accent", l.accent || "#5b8cff");
-      a.innerHTML =
-        `<span class="ico">${svg(l.icon)}</span>` +
-        `<span class="txt"><b></b><small></small></span>` +
-        `<svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>`;
+      a.className = "sign " + tone + " " + dir;
+      a.href = l.url; a.target = "_blank"; a.rel = "noopener noreferrer";
+      a.innerHTML = '<span class="num"></span><span class="txt"><b></b><small></small></span>' + ARROW;
+      a.querySelector(".num").textContent = String(i + 1).padStart(2, "0");
       a.querySelector("b").textContent = l.name;
       a.querySelector("small").textContent = l.desc || "";
       li.appendChild(a);
       list.appendChild(li);
     });
-
-    const contact = document.getElementById("contact");
-    const add = (href, label) => {
-      if (!href || !label) return;
-      const a = document.createElement("a");
-      a.href = href; a.target = "_blank"; a.rel = "noopener noreferrer"; a.textContent = label;
-      contact.appendChild(a);
-    };
-    if (config.whatsapp) add("https://wa.me/" + config.whatsapp, config.whatsappLabel);
-    add(config.instagram, config.instagramLabel);
-
-    document.getElementById("copyright").textContent =
-      "© " + new Date().getFullYear() + " " + config.copyright;
   </script>
 </body>
 </html>
